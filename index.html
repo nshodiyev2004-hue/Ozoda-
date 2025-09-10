@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Musiqa Yuklash Sayti</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    .music-card {
+      background: rgba(255,255,255,0.1);
+      padding: 20px;
+      margin: 15px auto;
+      border-radius: 15px;
+      width: 300px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    audio {
+      width: 100%;
+      margin-top: 10px;
+    }
+    input[type="file"] {
+      margin: 20px 0;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎶 Mening Musiqa Saytim</h1>
+
+  <input type="file" id="fileInput" accept="audio/*" multiple>
+  <div id="playlist"></div>
+
+  <script>
+    const fileInput = document.getElementById("fileInput");
+    const playlist = document.getElementById("playlist");
+
+    fileInput.addEventListener("change", (event) => {
+      const files = event.target.files;
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        const url = URL.createObjectURL(file);
+
+        const card = document.createElement("div");
+        card.classList.add("music-card");
+        card.innerHTML = `
+          <h3>${file.name}</h3>
+          <audio controls>
+            <source src="${url}" type="audio/mpeg">
+            Brauzeringiz audio qo‘llab-quvvatlamaydi.
+          </audio>
+        `;
+        playlist.appendChild(card);
+      }
+    });
+  </script>
+</body>
+</html>
